@@ -1,0 +1,4 @@
+# Local tooling and generated output
+.venv/
+__pycache__/
+*.log
