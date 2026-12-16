@@ -11,3 +11,5 @@ See [`EXPERIMENTS.md`](EXPERIMENTS.md) for a practical evaluation plan. The
 repository does not contain Mergify credentials or production configuration;
 those should be added only in the temporary GitHub test repository through
 appropriate secrets and settings.
+
+This change is used to verify pull-request CI workflow behavior.
