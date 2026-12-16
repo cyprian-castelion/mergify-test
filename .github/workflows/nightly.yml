@@ -1,6 +1,7 @@
-name: Nightly Slow Check
+name: Slow CI Check
 
 on:
+  pull_request:
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
@@ -18,4 +19,4 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip pytest
       - run: python -m pytest
-      - run: python -c "import time; time.sleep(15)"
+      - run: python -c "import time; time.sleep(30)"

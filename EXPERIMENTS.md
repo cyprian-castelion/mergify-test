@@ -27,9 +27,10 @@ job for pull requests.
 4. **Failing item**: Queue a PR that changes the expected tax total so tests
    fail. Observe whether later entries remain queued and how recovery works
    after the PR is fixed.
-5. **Slow check**: Use the manually triggered `nightly.yml` workflow as an
-   optional required check in a separate branch-protection experiment. Compare
-   feedback time and queue visibility for slow checks.
+5. **Slow check**: Use the `Slow CI Check` pull-request workflow as an optional
+   required check in a separate branch-protection experiment. It runs the
+   tests and waits 30 seconds. Compare feedback time and queue visibility for
+   slow checks.
 6. **Update while queued**: Push another commit to a queued PR and observe
    whether it is removed, rebuilt, or automatically revalidated.
 7. **Draft and approval flow**: Queue a draft PR, then mark it ready and add an
