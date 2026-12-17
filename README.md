@@ -11,3 +11,11 @@ See [`EXPERIMENTS.md`](EXPERIMENTS.md) for a practical evaluation plan. The
 repository does not contain Mergify credentials or production configuration;
 those should be added only in the temporary GitHub test repository through
 appropriate secrets and settings.
+
+## Mergify Configuration
+
+`.mergify.yml` defines a serial queue for pull requests targeting `main`. The
+queue requires the two Python matrix checks and the slow integration check,
+then merges one pull request at a time using squash merges. Queue labels and
+status comments are enabled so the evaluation can compare Mergify's feedback
+with the manual baseline.

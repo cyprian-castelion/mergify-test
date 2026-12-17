@@ -1,0 +1,18 @@
+queue_rules:
+  - name: main
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = test (3.11)
+      - check-success = test (3.12)
+      - check-success = integration
+    batch_size: 1
+    merge_method: squash
+    update_method: merge
+
+merge_queue:
+  mode: serial
+  queued_label: mergify-queued
+  checking_label: mergify-checking
+  dequeued_label: mergify-dequeued
+  status_comments: all
