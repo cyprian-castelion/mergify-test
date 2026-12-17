@@ -30,3 +30,7 @@ def test_rejects_invalid_items(item: LineItem) -> None:
 def test_rejects_invalid_discount() -> None:
     with pytest.raises(ValueError):
         calculate_total([], Decimal("1.01"))
+
+
+def test_empty_cart_total_is_zero() -> None:
+    assert calculate_total([]) == Decimal("0.00")
