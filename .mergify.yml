@@ -16,3 +16,16 @@ merge_queue:
   checking_label: mergify-checking
   dequeued_label: mergify-dequeued
   status_comments: all
+
+merge_protections_settings:
+  auto_merge_conditions:
+    - base = main
+
+merge_protections:
+  - name: main queue gate
+    if:
+      - base = main
+    success_conditions:
+      - check-success = test (3.11)
+      - check-success = test (3.12)
+      - check-success = integration
