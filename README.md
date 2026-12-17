@@ -17,4 +17,9 @@ appropriate secrets and settings.
 queue requires the two Python matrix checks and the slow integration check,
 then merges one pull request at a time using squash merges. Queue labels and
 status comments are enabled so the evaluation can compare Mergify's feedback
-with the manual baseline.
+with the manual baseline. It also enables Mergify auto-queueing after the
+required checks pass and defines a merge-protection gate for `main`.
+
+The GitHub ruleset must separately require the `Mergify Merge Protections`
+check. That is what blocks a normal merge when the gate is not satisfied; the
+Mergify configuration alone does not change GitHub's merge button.
