@@ -2,6 +2,7 @@ name: Slow CI Check
 
 on:
   pull_request:
+  merge_group:
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
