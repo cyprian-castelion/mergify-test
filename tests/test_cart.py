@@ -30,3 +30,7 @@ def test_rejects_invalid_items(item: LineItem) -> None:
 def test_rejects_invalid_discount() -> None:
     with pytest.raises(ValueError):
         calculate_total([], Decimal("1.01"))
+
+
+def test_intentionally_failing_baseline_case() -> None:
+    assert calculate_total([LineItem("failure", Decimal("10"))]) == Decimal("10.00")
