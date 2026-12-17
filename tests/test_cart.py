@@ -32,5 +32,9 @@ def test_rejects_invalid_discount() -> None:
         calculate_total([], Decimal("1.01"))
 
 
+def test_queue_failure_scenario() -> None:
+    assert calculate_total([LineItem("queue-failure", Decimal("10"))]) == Decimal("10.00")
+
+
 def test_full_discount_removes_subtotal_before_tax() -> None:
     assert calculate_total([LineItem("freebie", Decimal("10"))], Decimal("1")) == Decimal("0.00")
