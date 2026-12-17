@@ -1,7 +1,6 @@
 # Mergify Merge Queue Test
 
-Small local fixture for evaluating Mergify's GitHub merge queue workflow and
-overall developer experience.
+Queue conflict failure scenario: evaluate Mergify's failure handling.
 
 The repository contains a small pricing module, tests, a two-version CI
 matrix, and an optional slow check. It is intentionally easy to modify from
