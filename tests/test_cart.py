@@ -30,3 +30,7 @@ def test_rejects_invalid_items(item: LineItem) -> None:
 def test_rejects_invalid_discount() -> None:
     with pytest.raises(ValueError):
         calculate_total([], Decimal("1.01"))
+
+
+def test_full_discount_removes_subtotal_before_tax() -> None:
+    assert calculate_total([LineItem("freebie", Decimal("10"))], Decimal("1")) == Decimal("0.00")
